@@ -1,0 +1,151 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=JetBrains+Mono:wght@300;400;500&display=swap');
+
+/* ── LIGHT THEME (default / academic) ── */
+:root {
+  --bg-base:     #f7f6f3;
+  --bg-surface:  #ffffff;
+  --bg-elevated: #f0ede8;
+  --bg-card:     #fafaf8;
+  --bg-hover:    #ebe8e2;
+
+  --accent-primary:   #2563eb;
+  --accent-primary-light: rgba(37,99,235,0.10);
+  --accent-secondary: #0891b2;
+  --accent-warn:      #d97706;
+  --accent-danger:    #dc2626;
+  --accent-success:   #16a34a;
+
+  --text-primary:   #1a1a1a;
+  --text-secondary: #4b5563;
+  --text-muted:     #9ca3af;
+  --text-accent:    #2563eb;
+
+  --border:        #e5e0d8;
+  --border-active: rgba(37,99,235,0.35);
+  --border-strong: #d1ccc4;
+
+  --shadow-sm: 0 1px 4px rgba(0,0,0,0.06);
+  --shadow-md: 0 3px 12px rgba(0,0,0,0.09);
+  --shadow-lg: 0 8px 32px rgba(0,0,0,0.10);
+
+  --font-display: 'Source Serif 4', Georgia, serif;
+  --font-body:    'Inter', system-ui, sans-serif;
+  --font-mono:    'JetBrains Mono', 'Fira Code', monospace;
+
+  --radius-sm: 5px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+
+  --status-drifting: #dc2626;
+  --status-at_risk:  #d97706;
+  --status-learning: #2563eb;
+  --status-mastered: #16a34a;
+  --status-unseen:   #9ca3af;
+
+  --sidebar-w: 240px;
+  --nav-h: 52px;
+}
+
+/* ── DARK THEME ── */
+[data-theme="dark"] {
+  --bg-base:     #0f1117;
+  --bg-surface:  #181c25;
+  --bg-elevated: #1e2333;
+  --bg-card:     #222840;
+  --bg-hover:    #262d42;
+
+  --accent-primary:       #4f7cff;
+  --accent-primary-light: rgba(79,124,255,0.12);
+  --accent-secondary:     #22d3ee;
+  --accent-warn:          #fb923c;
+  --accent-danger:        #f87171;
+  --accent-success:       #34d399;
+
+  --text-primary:   #e8eaf6;
+  --text-secondary: #94a3b8;
+  --text-muted:     #4b5563;
+  --text-accent:    #4f7cff;
+
+  --border:        rgba(255,255,255,0.07);
+  --border-active: rgba(79,124,255,0.45);
+  --border-strong: rgba(255,255,255,0.12);
+
+  --shadow-sm: 0 1px 4px rgba(0,0,0,0.35);
+  --shadow-md: 0 3px 12px rgba(0,0,0,0.45);
+  --shadow-lg: 0 8px 32px rgba(0,0,0,0.50);
+
+  --status-drifting: #f87171;
+  --status-at_risk:  #fb923c;
+  --status-learning: #4f7cff;
+  --status-mastered: #34d399;
+  --status-unseen:   #4b5563;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body, #root { width:100%; height:100%; overflow:hidden; }
+body {
+  background: var(--bg-base);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  transition: background 0.25s, color 0.25s;
+}
+
+::-webkit-scrollbar { width:6px; height:6px; }
+::-webkit-scrollbar-track { background: var(--bg-elevated); }
+::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius:3px; }
+
+/* Status badge */
+.badge {
+  display:inline-flex; align-items:center; gap:4px;
+  padding:2px 10px; border-radius:100px;
+  font-size:11px; font-weight:600;
+  letter-spacing:.04em; text-transform:uppercase;
+}
+.badge-drifting { background:rgba(220,38,38,.1); color:var(--status-drifting); border:1px solid rgba(220,38,38,.25); }
+.badge-at_risk  { background:rgba(217,119,6,.1);  color:var(--status-at_risk);  border:1px solid rgba(217,119,6,.25); }
+.badge-learning { background:var(--accent-primary-light); color:var(--accent-primary); border:1px solid var(--border-active); }
+.badge-mastered { background:rgba(22,163,74,.1);  color:var(--status-mastered); border:1px solid rgba(22,163,74,.25); }
+.badge-unseen   { background:rgba(156,163,175,.1);color:var(--text-muted);      border:1px solid rgba(156,163,175,.2); }
+
+[data-theme="dark"] .badge-drifting { background:rgba(248,113,113,.12); border-color:rgba(248,113,113,.3); }
+[data-theme="dark"] .badge-at_risk  { background:rgba(251,146,60,.12);  border-color:rgba(251,146,60,.3); }
+[data-theme="dark"] .badge-mastered { background:rgba(52,211,153,.12);  border-color:rgba(52,211,153,.3); }
+
+/* Card */
+.card {
+  background:var(--bg-surface);
+  border:1px solid var(--border);
+  border-radius:var(--radius-md);
+  box-shadow:var(--shadow-sm);
+}
+
+/* Section header (academic serif) */
+.section-title {
+  font-family: var(--font-display);
+  font-size:18px; font-weight:600;
+  color:var(--text-primary); letter-spacing:-.01em;
+}
+.section-sub {
+  font-size:12px; color:var(--text-muted);
+  font-family:var(--font-body);
+}
+
+@keyframes fadeIn { from{opacity:0;transform:translateY(6px)} to{opacity:1;transform:translateY(0)} }
+@keyframes spin    { to{transform:rotate(360deg)} }
+@keyframes pulse   { 0%,100%{opacity:1} 50%{opacity:.4} }
+
+.animate-in { animation:fadeIn .35s ease both; }
+
+/* Page layout */
+.page-wrap {
+  display:flex; flex-direction:column;
+  height:100%; overflow-y:auto; overflow-x:hidden;
+  padding:28px 32px 40px;
+  gap:24px;
+}
+.page-header { display:flex; flex-direction:column; gap:4px; }
+
+input, button { font-family:var(--font-body); }
